@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.6.0] - 2026-12-05
+### Added
+- **`suppressDelivery`** — new optional field on `TaskCreation` that records a task the assignee already holds without delivering it; it requires an assignee and cannot be combined with `isExecutedElsewhere`.
+
+### Changed
+- **`server`** — the client now throws an error at construction when the `server` option contains characters other than letters, digits, `-`, `.`, `_`, and `~`.
+- **`BasicAuth.fromAuthorizationHeader`** — now throws `Invalid basic auth` when the header does not use the Basic scheme.
+- **File uploads** — multipart `Content-Disposition` headers now carry an ASCII-safe `filename` plus an RFC 5987 encoded `filename*` for non-ASCII filenames.
+
 ## [5.5.0] - 2026-11-09
 ### Added
 - **`CameraConfiguration`** — new type describing a camera sensor's zoom state through an optional `zoomPercentage` (0–100, where 0 is fully zoomed out and 100 is fully zoomed in).

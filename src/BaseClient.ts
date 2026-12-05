@@ -67,8 +67,8 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
         {
             "X-Fern-Language": "JavaScript",
             "X-Fern-SDK-Name": "@anduril-industries/lattice-sdk",
-            "X-Fern-SDK-Version": "5.5.0",
-            "User-Agent": "@anduril-industries/lattice-sdk/5.5.0",
+            "X-Fern-SDK-Version": "5.6.0",
+            "User-Agent": "@anduril-industries/lattice-sdk/5.6.0",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
         },
@@ -78,6 +78,11 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
     let baseUrl = options?.baseUrl;
     if (options?.server != null) {
         const _server = options?.server ?? "example.developer.anduril.com";
+        if (options?.server != null && !/^[A-Za-z0-9._~-]*$/.test(options?.server)) {
+            throw new Error(
+                `Invalid server "${options?.server}". It can only contain letters, digits, "-", ".", "_" and "~".`,
+            );
+        }
         if (baseUrl == null) {
             const _environmentUrls = new Map<unknown, string>([
                 [environments.LatticeEnvironment.Default, `https://${_server}`],
