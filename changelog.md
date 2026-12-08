@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.6.0] - 2026-12-08
+## [5.6.0]
+### Added
+- **`suppressDelivery`** — new optional field on `TaskCreation` that stores a task with `STATUS_SENT` without delivering it, useful for reporting a task the assignee already holds.
+
+### Changed
+- **`InsufficientStorageError`** — fetching an object now throws this error on HTTP 507 when the object exceeds the node's size limit, instead of a generic `LatticeError`.
+- **`server`** — the client option is now validated and throws an error if it contains characters other than letters, digits, `-`, `.`, `_`, and `~`.
+- **Object uploads** — documentation now describes the configurable per-node size limit (1 GiB default, up to 100 GiB) and the HTTP 413 response for oversized uploads.
+
+### Fixed
+- **File uploads** — non-ASCII filenames are now sent using an RFC 6266 `Content-Disposition` header with a percent-encoded `filename*` parameter.
+
 ## [5.5.0] - 2026-11-09
 ### Added
 - **`CameraConfiguration`** — new type describing a camera sensor's zoom state through an optional `zoomPercentage` (0–100, where 0 is fully zoomed out and 100 is fully zoomed in).
